@@ -871,8 +871,12 @@ export const properties: Property[] = [
   },
 ]
 
-export function formatPrice(property: Pick<Property, 'price' | 'intent'>): string {
-  return `R ${formatNumber(property.price)}${property.intent === 'rent' ? ' / month' : ''}`
+export function formatPrice(property: Pick<Property, 'price'>): string {
+  return property.price.toLocaleString('en-IE', {
+    style: 'currency',
+    currency: 'EUR',
+    maximumFractionDigits: 0,
+  })
 }
 
 export function formatNumber(value: number): string {

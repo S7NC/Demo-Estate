@@ -30,7 +30,7 @@ The site runs at `http://localhost:3000`.
 
 Edit `app/data/properties.ts` to change the listings, prices, images or agents.
 
-All properties, addresses, agents and availability are illustrative, not verified real listings. Photography is illustrative and does not necessarily depict the stated property or location. All prices are South African rand; rental prices are monthly.
+All properties, addresses, agents and availability are illustrative, not verified real listings. Photography is illustrative and does not necessarily depict the stated property or location. All prices are denominated in euros (EUR); rental prices are monthly. Demo amounts are illustrative, not exchange-rate conversions.
 
 Saved property IDs are stored in the visitor's `localStorage` under `haven-saved`.
 

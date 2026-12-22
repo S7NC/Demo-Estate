@@ -4,6 +4,11 @@ test('all 21 properties are available across three pages', async ({ page }) => {
   await page.goto('/')
   await expect(page.locator('.results-toolbar strong')).toHaveText('21 properties')
   await expect(page.locator('.property-card')).toHaveCount(9)
+  await expect(page.locator('.property-price').nth(0)).toHaveText('€8,950,000')
+  await expect(page.locator('.property-price').nth(1)).toHaveText('€24,500 / month')
+  await expect(page.getByLabel('Maximum price').locator('option').nth(1)).toHaveText(
+    'Up to €3 million',
+  )
   const slugs = new Set(
     await page
       .locator('.property-photo > a')
@@ -30,6 +35,9 @@ test('sale, rental and industrial browsing filters listings', async ({ page }) =
   await page.getByRole('button', { name: 'Rent a home', exact: true }).click()
   await expect(page.locator('.results-toolbar strong')).toHaveText('8 properties')
   await expect(page.locator('.status-badge.rent')).toHaveCount(8)
+  await expect(page.getByLabel('Maximum price').locator('option').nth(1)).toHaveText(
+    'Up to €15,000 / month',
+  )
   await page.getByRole('button', { name: 'Find a workspace', exact: true }).click()
   await expect(page.locator('.results-toolbar strong')).toHaveText('4 properties')
   await expect(page.locator('.property-card')).toHaveCount(4)
@@ -64,7 +72,7 @@ test('suburb search, property type and empty results work', async ({ page }) => 
 test('advanced filters, price sorting and list view work', async ({ page }) => {
   await page.goto('/?intent=sale')
   await page.getByRole('button', { name: 'Filters', exact: true }).click()
-  await page.getByLabel('Maximum price (R)').fill('7000000')
+  await page.getByLabel('Maximum price (EUR)').fill('7000000')
   await page.getByLabel('Minimum bedrooms').selectOption('3')
   await page.locator('.filter-dialog').getByRole('button', { name: 'Find my place' }).click()
   await expect(page.locator('.filter-dialog')).not.toBeVisible()
@@ -100,6 +108,8 @@ test('saved properties persist after a reload and can be removed', async ({ page
 test('detail gallery and mortgage calculator work', async ({ page }) => {
   await page.goto('/properties/the-art-of-coastal-living-camps-bay')
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('The art of coastal living.')
+  await expect(page.locator('.detail-price')).toHaveText('€8,950,000')
+  await expect(page.locator('.detail-loan-breakdown dd')).toHaveText(['€895,000', '€8,055,000'])
   await page.getByRole('button', { name: 'View all 3 photos' }).click()
   await expect(page.locator('.detail-lightbox')).toBeVisible()
   await page.getByRole('button', { name: 'Next photo' }).click()
@@ -107,9 +117,9 @@ test('detail gallery and mortgage calculator work', async ({ page }) => {
   await page.getByRole('button', { name: 'Close photo gallery' }).click()
   await page.getByLabel('Annual interest').fill('0')
   await page.getByLabel('Deposit %', { exact: true }).fill('100')
-  await expect(page.locator('.detail-mortgage-result output')).toHaveText('R 0 / month')
+  await expect(page.locator('.detail-mortgage-result output')).toHaveText('€0 / month')
   await page.getByLabel('Deposit %', { exact: true }).fill('10')
-  await expect(page.locator('.detail-mortgage-result output')).toHaveText('R 33,563 / month')
+  await expect(page.locator('.detail-mortgage-result output')).toHaveText('€33,563 / month')
 })
 
 test('viewing form submits and confirms that this is a demo', async ({ page }) => {

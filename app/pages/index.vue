@@ -45,14 +45,14 @@ const sort = computed({
 const priceOptions = computed(() =>
   intent.value === 'rent'
     ? [
-        { value: '15000', label: 'Up to R 15,000 / month' },
-        { value: '30000', label: 'Up to R 30,000 / month' },
-        { value: '60000', label: 'Up to R 60,000 / month' },
+        { value: '15000', label: 'Up to €15,000 / month' },
+        { value: '30000', label: 'Up to €30,000 / month' },
+        { value: '60000', label: 'Up to €60,000 / month' },
       ]
     : [
-        { value: '3000000', label: 'Up to R 3 million' },
-        { value: '6000000', label: 'Up to R 6 million' },
-        { value: '10000000', label: 'Up to R 10 million' },
+        { value: '3000000', label: 'Up to €3 million' },
+        { value: '6000000', label: 'Up to €6 million' },
+        { value: '10000000', label: 'Up to €10 million' },
       ],
 )
 const categories = [
@@ -571,14 +571,14 @@ useSeoMeta({
       <form class="enquiry-form" @submit.prevent="applyFilters">
         <div class="form-two">
           <label
-            >Minimum price (R)<input
+            >Minimum price (EUR)<input
               v-model="minPrice"
               type="number"
               min="0"
               max="1000000000"
               placeholder="No minimum" /></label
           ><label
-            >Maximum price (R)<input
+            >Maximum price (EUR)<input
               v-model="maxPrice"
               type="number"
               :min="minPrice || 0"

@@ -379,17 +379,17 @@ useSeoMeta({
                   <template v-if="mortgage">
                     <span>Estimated monthly repayment</span>
                     <output for="mortgage-deposit mortgage-interest mortgage-years"
-                      >R {{ formatNumber(Math.round(mortgage.payment))
+                      >{{ formatPrice({ price: Math.round(mortgage.payment) })
                       }}<small> / month</small></output
                     >
                     <dl class="detail-loan-breakdown">
                       <div>
                         <dt>Deposit amount</dt>
-                        <dd>R {{ formatNumber(Math.round(mortgage.deposit)) }}</dd>
+                        <dd>{{ formatPrice({ price: Math.round(mortgage.deposit) }) }}</dd>
                       </div>
                       <div>
                         <dt>Loan amount</dt>
-                        <dd>R {{ formatNumber(Math.round(mortgage.principal)) }}</dd>
+                        <dd>{{ formatPrice({ price: Math.round(mortgage.principal) }) }}</dd>
                       </div>
                     </dl>
                   </template>
